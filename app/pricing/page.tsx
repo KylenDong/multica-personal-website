@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
+import { mailto } from "@/lib/mailto"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ export default function PricingPage() {
         Prices below cover most requests. If your project doesn&rsquo;t fit a
         session length — a wedding, a series, something still forming — write to{" "}
         <a
-          href={`mailto:${site.email}`}
+          href={mailto("Commission enquiry — Dong Kai Photography")}
           className="underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
         >
           {site.email}
@@ -89,12 +89,12 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
-            <Link
-              href={`/contact?project=${encodeURIComponent(s.name)}`}
+            <a
+              href={mailto(`Enquiry: ${s.name} — Dong Kai Photography`)}
               className="mt-8 inline-block text-sm underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
             >
               Enquire
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

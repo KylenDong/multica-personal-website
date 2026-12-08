@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { ThemeToggle } from "@/components/theme-toggle"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -22,14 +23,32 @@ export function SiteHeader({
         className
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-5xl items-baseline justify-between gap-6 px-6 sm:px-8">
-        <Link href="/" className="font-heading text-lg tracking-tight">
-          {site.name}
-          <span className="ml-2 align-middle text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
-            {site.role}
-          </span>
-        </Link>
-        <nav aria-label="Main" className="hidden gap-7 text-sm sm:flex">
+      <div className="mx-auto flex w-full max-w-5xl flex-col px-6 sm:px-8">
+        <div className="flex h-16 items-baseline justify-between gap-6">
+          <Link href="/" className="font-heading text-lg tracking-tight">
+            {site.name}
+            <span className="ml-2 align-middle text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
+              {site.role}
+            </span>
+          </Link>
+          <nav aria-label="Main" className="hidden gap-7 text-sm sm:flex">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
+        {/* Small screens get the full destination list under the brand. */}
+        <nav
+          aria-label="Main, compact"
+          className="flex gap-6 pb-3 text-sm sm:hidden"
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -40,12 +59,6 @@ export function SiteHeader({
             </Link>
           ))}
         </nav>
-        <a
-          href={`mailto:${site.email}`}
-          className="text-sm underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground sm:hidden"
-        >
-          Email
-        </a>
       </div>
     </header>
   )

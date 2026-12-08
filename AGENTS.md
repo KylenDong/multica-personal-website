@@ -35,3 +35,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Preview (standing rule):** the dev server is declared in
   `.multica/environments.toml` as `web`; start it with `multica env start web`
   for direct browser review instead of taking screenshot self-checks.
+- **Email links:** every mailto goes through `lib/mailto.ts` (reads
+  `site.email`); no page hardcodes the address.
+- **Theme toggle:** visible sun/moon button in the header
+  (`components/theme-toggle.tsx`); the template's bare `d` hotkey was removed.
+- **Line endings:** `.gitattributes` forces LF; do not run repo-wide
+  `prettier --write` on a CRLF checkout — use `pnpm format:check`.

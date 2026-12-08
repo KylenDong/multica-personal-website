@@ -25,6 +25,10 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  // metadataBase is required for Open Graph / Twitter cards to resolve
+  // absolute URLs. Set it once the deploy domain is chosen — until then a
+  // bare `new URL("https://example.com")` placeholder would emit wrong cards,
+  // so OG metadata ships with the deploy decision (see AGENTS.md).
   title: {
     default: "Dong Kai — Photography",
     template: "%s — Dong Kai",

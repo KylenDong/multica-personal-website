@@ -1,20 +1,14 @@
 import type { Metadata } from "next"
 
+import { mailto } from "@/lib/mailto"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Contact",
 }
 
-const mailto = (subject?: string) =>
-  `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`
-
-export default function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ project?: string }>
-}) {
-  return searchParams.then(({ project }) => (
+export default function ContactPage() {
+  return (
     <main className="mx-auto w-full max-w-5xl px-6 py-16 sm:px-8 sm:py-24">
       <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
         Contact
@@ -24,11 +18,7 @@ export default function ContactPage({
       </h1>
 
       <a
-        href={mailto(
-          project
-            ? `Enquiry: ${project} — Dong Kai Photography`
-            : "Commission enquiry — Dong Kai Photography"
-        )}
+        href={mailto("Commission enquiry — Dong Kai Photography")}
         className="mt-10 inline-block font-heading text-3xl underline decoration-1 underline-offset-8 transition-colors hover:decoration-2 sm:text-4xl"
       >
         {site.email}
@@ -72,5 +62,5 @@ export default function ContactPage({
         </section>
       </div>
     </main>
-  ))
+  )
 }

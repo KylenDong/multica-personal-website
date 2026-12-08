@@ -1,5 +1,7 @@
 import Image from "next/image"
 
+import { site } from "@/lib/site"
+import { mailto } from "@/lib/mailto"
 import { works } from "@/lib/works"
 
 export default function Home() {
@@ -9,7 +11,7 @@ export default function Home() {
       <section
         id="about"
         aria-labelledby="intro-heading"
-        className="grid gap-10 py-20 sm:py-28 md:grid-cols-[1fr_auto] md:items-end"
+        className="grid scroll-pt-20 gap-10 py-20 sm:py-28 md:grid-cols-[1fr_auto] md:items-end"
       >
         <div className="max-w-xl">
           <p className="text-xs tracking-[0.2em] text-muted-foreground uppercase">
@@ -43,13 +45,16 @@ export default function Home() {
           alt="Placeholder portrait of the photographer — replace with your own"
           width={320}
           height={400}
-          priority
           className="hidden h-auto w-56 rounded-sm border object-cover md:block"
         />
       </section>
 
       {/* My work */}
-      <section id="work" aria-labelledby="work-heading" className="pb-24">
+      <section
+        id="work"
+        aria-labelledby="work-heading"
+        className="scroll-pt-20 pb-24"
+      >
         <div className="flex items-baseline justify-between border-t pt-10">
           <h2
             id="work-heading"
@@ -57,7 +62,9 @@ export default function Home() {
           >
             Selected work
           </h2>
-          <p className="text-sm text-muted-foreground">2022 — 2025</p>
+          <p className="text-sm text-muted-foreground">
+            2022 — 2025 {/* edit manually when you swap in real work */}
+          </p>
         </div>
 
         <ul
@@ -75,11 +82,13 @@ export default function Home() {
                   alt={work.alt}
                   width={work.width}
                   height={work.height}
-                  loading={i < 2 ? "eager" : "lazy"}
+                  quality={70}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : undefined}
                   sizes={
                     i === 0
-                      ? "(min-width: 640px) 960px, 100vw"
-                      : "(min-width: 640px) 470px, 100vw"
+                      ? "(min-width: 640px) 960px, 94vw"
+                      : "(min-width: 640px) 470px, 94vw"
                   }
                   className="h-auto w-full rounded-sm border object-cover transition-opacity duration-300 hover:opacity-90"
                 />
@@ -106,7 +115,7 @@ export default function Home() {
       <section
         id="contact"
         aria-labelledby="contact-heading"
-        className="border-t py-20"
+        className="scroll-pt-20 border-t py-20"
       >
         <h2
           id="contact-heading"
@@ -119,10 +128,10 @@ export default function Home() {
           email is the fastest way to reach me.
         </p>
         <a
-          href="mailto:hello@example.com"
+          href={mailto("Commission enquiry — Dong Kai Photography")}
           className="mt-8 inline-block font-heading text-2xl underline decoration-1 underline-offset-8 transition-colors hover:decoration-2 sm:text-3xl"
         >
-          hello@example.com
+          {site.email}
         </a>
       </section>
     </main>
