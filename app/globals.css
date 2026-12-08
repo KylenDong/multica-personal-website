@@ -130,3 +130,9 @@
     @apply font-sans;
     }
 }
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading), serif;
+    font-optical-sizing: auto;
+  }
+}
