@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Fraunces, Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
+import { site } from "@/lib/site"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -30,11 +31,10 @@ export const metadata: Metadata = {
   // bare `new URL("https://example.com")` placeholder would emit wrong cards,
   // so OG metadata ships with the deploy decision (see AGENTS.md).
   title: {
-    default: "Dong Kai — Photography",
-    template: "%s — Dong Kai",
+    default: `${site.name} — Photography`,
+    template: `%s — ${site.name}`,
   },
-  description:
-    "Photography by Dong Kai. Landscape, portrait, and street work, available for commissions.",
+  description: `Photography by ${site.name}. Landscape, portrait, and street work, available for commissions.`,
 }
 
 export default function RootLayout({

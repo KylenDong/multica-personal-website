@@ -1,4 +1,4 @@
-# Dong Kai — Photography
+# Alex Rivera — Photography
 
 Personal photography portfolio. Built on the shadcn `next` template
 (preset `b5rR41Mtnc`): Next.js 16 (App Router), Tailwind v4, shadcn/ui.

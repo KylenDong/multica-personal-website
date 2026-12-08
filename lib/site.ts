@@ -1,5 +1,5 @@
 export const site = {
-  name: "Dong Kai",
+  name: "Alex Rivera",
   role: "Photographer",
   location: "Ningbo, China",
   email: "hello@example.com",

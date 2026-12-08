@@ -55,7 +55,7 @@ export default function PricingPage() {
         Prices below cover most requests. If your project doesn&rsquo;t fit a
         session length — a wedding, a series, something still forming — write to{" "}
         <a
-          href={mailto("Commission enquiry — Dong Kai Photography")}
+          href={mailto(`Commission enquiry — ${site.name} Photography`)}
           className="underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
         >
           {site.email}
@@ -90,7 +90,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <a
-              href={mailto(`Enquiry: ${s.name} — Dong Kai Photography`)}
+              href={mailto(`Enquiry: ${s.name} — ${site.name} Photography`)}
               className="mt-8 inline-block text-sm underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
             >
               Enquire
