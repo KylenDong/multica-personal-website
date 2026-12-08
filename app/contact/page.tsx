@@ -18,7 +18,7 @@ export default function ContactPage() {
       </h1>
 
       <a
-        href={mailto("Commission enquiry — Dong Kai Photography")}
+        href={mailto(`Commission enquiry — ${site.name} Photography`)}
         className="mt-10 inline-block font-heading text-3xl underline decoration-1 underline-offset-8 transition-colors hover:decoration-2 sm:text-4xl"
       >
         {site.email}

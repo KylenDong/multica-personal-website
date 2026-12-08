@@ -25,8 +25,8 @@ export default function Home() {
             and after it goes to sleep.
           </h1>
           <p className="mt-7 text-base leading-relaxed text-muted-foreground">
-            My name is Dong Kai. I work along the east coast of China, mostly on
-            foot, mostly in available light. A frame earns its place when it
+            My name is {site.name}. I work along the east coast of China, mostly
+            on foot, mostly in available light. A frame earns its place when it
             says something plainly; everything else gets left on the card.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
@@ -128,7 +128,7 @@ export default function Home() {
           email is the fastest way to reach me.
         </p>
         <a
-          href={mailto("Commission enquiry — Dong Kai Photography")}
+          href={mailto(`Commission enquiry — ${site.name} Photography`)}
           className="mt-8 inline-block font-heading text-2xl underline decoration-1 underline-offset-8 transition-colors hover:decoration-2 sm:text-3xl"
         >
           {site.email}

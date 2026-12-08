@@ -37,6 +37,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   for direct browser review instead of taking screenshot self-checks.
 - **Email links:** every mailto goes through `lib/mailto.ts` (reads
   `site.email`); no page hardcodes the address.
+- **Personal identity:** name and email live only in `lib/site.ts`
+  (`site.name` / `site.email`). Metadata titles/descriptions, mailto subjects,
+  and page copy interpolate from `site` — new surfaces must read from it,
+  never hardcode a name or address. Current values are the placeholder
+  identity from TRYT-3 (`Alex Rivera` / `hello@example.com`); template users
+  swap them in `lib/site.ts` alone.
 - **Theme toggle:** visible sun/moon button in the header
   (`components/theme-toggle.tsx`); the template's bare `d` hotkey was removed.
 - **Line endings:** `.gitattributes` forces LF; do not run repo-wide
