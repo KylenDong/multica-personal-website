@@ -29,3 +29,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   page should stay image-first.
 - **Deploy target:** not chosen yet. Do not publish without explicit
   instruction.
+- **Branch naming (standing rule):** PR branch names and PR titles must
+  include the issue identifier, e.g. `feature/tryt-2-portfolio-site` /
+  "TRYT-2 — …".
+- **Preview (standing rule):** the dev server is declared in
+  `.multica/environments.toml` as `web`; start it with `multica env start web`
+  for direct browser review instead of taking screenshot self-checks.
