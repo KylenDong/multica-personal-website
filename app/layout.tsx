@@ -1,17 +1,41 @@
-import { Geist, Geist_Mono, Outfit, Oxanium } from "next/font/google"
+import type { Metadata } from "next"
+import { Fraunces, Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
 
-const oxaniumHeading = Oxanium({subsets:['latin'],variable:'--font-heading'});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
 
-const outfit = Outfit({subsets:['latin'],variable:'--font-sans'})
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  // metadataBase is required for Open Graph / Twitter cards to resolve
+  // absolute URLs. Set it once the deploy domain is chosen — until then a
+  // bare `new URL("https://example.com")` placeholder would emit wrong cards,
+  // so OG metadata ships with the deploy decision (see AGENTS.md).
+  title: {
+    default: "Dong Kai — Photography",
+    template: "%s — Dong Kai",
+  },
+  description:
+    "Photography by Dong Kai. Landscape, portrait, and street work, available for commissions.",
+}
 
 export default function RootLayout({
   children,
@@ -22,10 +46,28 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", outfit.variable, oxaniumHeading.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        "font-sans",
+        inter.variable,
+        fraunces.variable
+      )}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="flex min-h-svh flex-col bg-background text-foreground">
+        <ThemeProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:shadow"
+          >
+            Skip to content
+          </a>
+          <SiteHeader />
+          <div id="main" className="flex-1">
+            {children}
+          </div>
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -1,0 +1,9 @@
+# Preview environments for this repo. Started with: multica env start web
+# The daemon supervises the dev server, keeps its log, and shows it in the
+# issue sidebar so kylen.dong can review directly in the browser.
+
+[environments.web]
+label = "Portfolio preview"
+start = "pnpm dev --port $MULTICA_PORT"
+url = "http://localhost:$MULTICA_PORT"
+ttl = "24h"
